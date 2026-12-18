@@ -15,6 +15,7 @@ jobs:
       - run: npm install --no-save three@0.128.0
       - run: mkdir www && cp index.html www/ && cp node_modules/three/build/three.min.js www/
       - run: npx cap add android
+      - run: mkdir -p assets && cp file_* assets/icon-only.png && npx @capacitor/assets generate --android
       - run: npx cap sync android
       - run: chmod +x android/gradlew && cd android && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
